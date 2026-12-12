@@ -1,0 +1,13 @@
+venv/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+# Modèle entraîné (≈ 130 Mo) : dépasse la limite de 100 Mo par fichier de GitHub
+*.pth
+*.pt
+# Données UCF101 (plusieurs Go)
+*.avi
+datasets/
+.DS_Store
+Thumbs.db

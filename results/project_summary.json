@@ -1,0 +1,36 @@
+{
+  "dataset": "UCF101 (subset, 10 classes)",
+  "model": "R3D-18 pretrained on Kinetics-400 (Torchvision)",
+  "classes": [
+    "Basketball",
+    "Biking",
+    "Bowling",
+    "Diving",
+    "Drumming",
+    "Fencing",
+    "GolfSwing",
+    "HorseRiding",
+    "PlayingGuitar",
+    "PushUps"
+  ],
+  "videos": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "total_parameters": 33171402,
+  "training": {
+    "epochs_run": 12,
+    "best_epoch": 11,
+    "best_val_acc": 1.0,
+    "train_time_min": 1.67,
+    "batch_size": 4
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "top5_accuracy": 1.0
+  }
+}

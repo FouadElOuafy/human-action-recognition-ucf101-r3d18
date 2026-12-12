@@ -1,0 +1,14 @@
+,precision,recall,f1-score,support
+Basketball,1.0,1.0,1.0,15.0
+Biking,1.0,1.0,1.0,15.0
+Bowling,1.0,1.0,1.0,15.0
+Diving,1.0,1.0,1.0,15.0
+Drumming,1.0,1.0,1.0,15.0
+Fencing,1.0,1.0,1.0,15.0
+GolfSwing,1.0,1.0,1.0,15.0
+HorseRiding,1.0,1.0,1.0,15.0
+PlayingGuitar,1.0,1.0,1.0,15.0
+PushUps,1.0,1.0,1.0,15.0
+accuracy,1.0,1.0,1.0,150.0
+macro avg,1.0,1.0,1.0,150.0
+weighted avg,1.0,1.0,1.0,150.0
