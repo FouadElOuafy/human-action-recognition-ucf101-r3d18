@@ -7,10 +7,10 @@
 
 ---
 
-## 📌 Sommaire
+##  Sommaire
 1. [Objectif](#-objectif) · 2. [Dataset](#-dataset-ucf101) · 3. [Prétraitement](#️-prétraitement) · 4. [Découpage sans fuite de données](#-découpage-sans-fuite-de-données) · 5. [Modèle R3D-18](#-modèle-r3d-18-et-transfer-learning) · 6. [Entraînement](#-entraînement) · 7. [Résultats](#-résultats-sur-le-test) · 8. [Démonstration](#-démonstration-de-prédiction) · 9. [Analyse et limites](#-analyse-et-limites) · 10. [Structure](#-structure-du-dépôt) · 11. [Exécution](#️-exécution) · 12. [Références](#-références)
 
-## 🎯 Objectif
+##  Objectif
 Implémenter un système de **reconnaissance d'actions humaines** (classification vidéo) par **Transfer Learning** : un réseau convolutif 3D, **R3D-18 préentraîné sur Kinetics-400**, est adapté à 10 classes d'actions d'UCF101.
 
 ```
@@ -50,7 +50,7 @@ Découpage **par groupes UCF101** (70 / 15 / 15), effectué **avant** l'extracti
 
 ![Répartition](images/04_repartition_train_val_test.png)
 
-## 🧠 Modèle R3D-18 et Transfer Learning
+##  Modèle R3D-18 et Transfer Learning
 **R3D-18** : ResNet 3D à 18 couches (convolutions largeur × hauteur × temps), préentraîné sur Kinetics-400. **33 171 402 paramètres** au total.
 
 | Bloc | Paramètres |
@@ -64,7 +64,7 @@ Découpage **par groupes UCF101** (70 / 15 / 15), effectué **avant** l'extracti
 
 **Deux phases :** (1) seule la nouvelle couche est entraînée (**5 130** paramètres) ; (2) fine-tuning partiel de `layer4` + tête (**24 913 930** paramètres), avec un learning rate plus faible.
 
-## 🏋️ Entraînement
+##  Entraînement
 | Paramètre | Valeur |
 |---|---|
 | Matériel | Kaggle — Tesla T4 (15,5 Go) |
@@ -90,7 +90,7 @@ Les 12 époques ont été exécutées en **1,67 min** ; meilleure époque : **11
 
 ![Courbes d'entraînement](images/05_courbes_entrainement.png)
 
-## 🏆 Résultats sur le test
+##  Résultats sur le test
 **150 vidéos de test** (10 classes × 15) provenant de **groupes jamais vus** pendant l'entraînement.
 
 | Accuracy | Precision macro | Recall macro | F1 macro | Top-5 Accuracy |
@@ -102,7 +102,7 @@ Les 12 époques ont été exécutées en **1,67 min** ; meilleure époque : **11
 ![Matrice de confusion](images/06_matrice_confusion.png)
 ![Exemples correctement classés](images/07_exemples_correctement_classes.png)
 
-## 🎥 Démonstration de prédiction
+##  Démonstration de prédiction
 La fonction `predict_action(video_path)` applique **exactement le même prétraitement** que l'entraînement. Testée sur 4 vidéos du **jeu de test** :
 
 | Vidéo | Classe réelle | Classe prédite | Confiance |
